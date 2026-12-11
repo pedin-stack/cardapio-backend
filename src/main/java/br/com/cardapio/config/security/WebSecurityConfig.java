@@ -62,6 +62,11 @@ public class WebSecurityConfig {
                         .requestMatchers(HttpMethod.GET, CARDAPIO_PUBLICO + "/itens/item/*/comentarios").permitAll()
                         .requestMatchers(HttpMethod.POST, CARDAPIO_PUBLICO + "/itens/item/*/comentarios/comentario").permitAll()
                         .requestMatchers(HttpMethod.PUT, CARDAPIO_PUBLICO + "/itens/item/*/avaliacao").permitAll()
+                        // Pedidos de delivery: quem pede não tem conta; o token do pedido (ou do cliente) é conferido no service
+                        .requestMatchers(HttpMethod.POST, CARDAPIO_PUBLICO + "/pedidos/pedido").permitAll()
+                        .requestMatchers(HttpMethod.POST, CARDAPIO_PUBLICO + "/pedidos/consultas").permitAll()
+                        .requestMatchers(HttpMethod.POST, CARDAPIO_PUBLICO + "/pedidos/inscricoes-push").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/v1/cardapio/push/chave-publica").permitAll()
                         // Chunks HLS e pôsteres do feed público (servidos do disco pelo WebMvcConfig)
                         .requestMatchers(HttpMethod.GET, "/videos/**").permitAll()
                         .anyRequest().authenticated())

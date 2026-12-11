@@ -5,6 +5,7 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import io.swagger.v3.oas.annotations.media.Schema;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.UUID;
 
@@ -70,6 +71,14 @@ public record RestauranteResponseDTO(
         @Schema(description = "Usuário do Instagram, sem o @", example = "blackbullirece")
         @JsonProperty("instagram")
         String instagram,
+
+        @Schema(description = "Se o cardápio aceita pedidos de delivery", example = "true")
+        @JsonProperty("deliveryAtivo")
+        boolean deliveryAtivo,
+
+        @Schema(description = "Taxa de entrega em reais", example = "5.00")
+        @JsonProperty("taxaEntrega")
+        BigDecimal taxaEntrega,
 
         @Schema(description = "Se o cardápio está no ar", example = "true")
         @JsonProperty("ativo")

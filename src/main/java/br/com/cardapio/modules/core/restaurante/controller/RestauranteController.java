@@ -3,6 +3,7 @@ package br.com.cardapio.modules.core.restaurante.controller;
 import br.com.cardapio.config.security.dto.UsuarioUserDetailsDTO;
 import br.com.cardapio.infrastructure.util.ResultError;
 import br.com.cardapio.modules.core.restaurante.dto.request.RestauranteAparenciaRequestDTO;
+import br.com.cardapio.modules.core.restaurante.dto.request.RestauranteDeliveryRequestDTO;
 import br.com.cardapio.modules.core.restaurante.dto.request.RestauranteAtualizarRequestDTO;
 import br.com.cardapio.modules.core.restaurante.dto.request.RestauranteRequestDTO;
 import br.com.cardapio.modules.core.restaurante.dto.request.RestauranteStatusRequestDTO;
@@ -173,6 +174,27 @@ public class RestauranteController {
             return ResponseEntity.status(HttpStatus.UNPROCESSABLE_ENTITY).body(ResultError.getResultErrors(result));
         }
         return ResponseEntity.ok(restauranteService.updateAparenciaRestauranteLogado(usuarioLogado, dto));
+    }
+
+    /**
+     * Rota: PUT /api/v1/core/restaurantes/meu-restaurante/delivery
+     */
+    @Operation(summary = "Delivery do meu restaurante",
+            description = "O gestor liga ou desliga o delivery e define a taxa de entrega do próprio restaurante (o restaurante vem da sessão).")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Delivery atualizado",
+                    content = @Content(schema = @Schema(implementation = RestauranteResponseDTO.class))),
+            @ApiResponse(responseCode = "422", description = "Dados de entrada inválidos")
+    })
+    @PreAuthorize("hasAuthority('CORE_RESTAURANTE_ATUALIZAR_PROPRIO')")
+    @PutMapping(value = "/meu-restaurante/delivery", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<?> updateDeliveryRestauranteLogado(@RequestBody @Valid final RestauranteDeliveryRequestDTO dto,
+                                                             final BindingResult result,
+                                                             @Parameter(hidden = true) @AuthenticationPrincipal final UsuarioUserDetailsDTO usuarioLogado) {
+        if (result.hasErrors()) {
+            return ResponseEntity.status(HttpStatus.UNPROCESSABLE_ENTITY).body(ResultError.getResultErrors(result));
+        }
+        return ResponseEntity.ok(restauranteService.updateDeliveryRestauranteLogado(usuarioLogado, dto));
     }
 
     /**

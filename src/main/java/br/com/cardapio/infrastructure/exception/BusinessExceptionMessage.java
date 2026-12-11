@@ -26,6 +26,15 @@ public enum BusinessExceptionMessage {
     CATEGORIA_INVALIDA("Uma ou mais categorias informadas não pertencem ao restaurante.", HttpStatus.BAD_REQUEST),
     ITEM_INVALIDO("Um ou mais itens informados não pertencem ao restaurante.", HttpStatus.BAD_REQUEST),
 
+    // 422 ------------------------------------------------------------------
+    PEDIDO_ITENS_INVALIDOS("O pedido precisa ter de 1 a 30 itens.", HttpStatus.UNPROCESSABLE_ENTITY),
+    PEDIDO_QUANTIDADE_INVALIDA("A quantidade de cada item precisa ser de 1 a 99.", HttpStatus.UNPROCESSABLE_ENTITY),
+    ESCOLHA_OBRIGATORIA("Escolha uma opção de cada grupo nos itens do pedido.", HttpStatus.UNPROCESSABLE_ENTITY),
+    ADICIONAL_INDISPONIVEL("Um dos adicionais escolhidos não está mais disponível para este item.", HttpStatus.UNPROCESSABLE_ENTITY),
+    TROCO_INSUFICIENTE("O troco precisa ser para um valor maior ou igual ao total do pedido.", HttpStatus.UNPROCESSABLE_ENTITY),
+    ENTREGADOR_INVALIDO("Escolha um entregador ativo do seu restaurante.", HttpStatus.UNPROCESSABLE_ENTITY),
+    INSCRICAO_PUSH_INVALIDA("Não foi possível ativar os avisos neste navegador.", HttpStatus.UNPROCESSABLE_ENTITY),
+
     // 401 ------------------------------------------------------------------
     INVALID_CREDENTIALS("E-mail ou senha inválidos.", HttpStatus.UNAUTHORIZED),
     CLIENTE_NAO_IDENTIFICADO("Identifique-se para continuar.", HttpStatus.UNAUTHORIZED),
@@ -38,6 +47,11 @@ public enum BusinessExceptionMessage {
     EMAIL_ALREADY_EXISTS("Este e-mail já está sendo utilizado por um usuário no sistema.", HttpStatus.CONFLICT),
     SLUG_ALREADY_EXISTS("Este endereço (slug) já está sendo utilizado por outro restaurante.", HttpStatus.CONFLICT),
     CATEGORIA_ALREADY_EXISTS("Já existe uma categoria com este nome.", HttpStatus.CONFLICT),
+    DELIVERY_INDISPONIVEL("Este restaurante não está aceitando pedidos de delivery agora.", HttpStatus.CONFLICT),
+    TRANSICAO_INVALIDA("Este pedido não pode passar para esse status.", HttpStatus.CONFLICT),
+
+    // 429 ------------------------------------------------------------------
+    PEDIDOS_EM_ABERTO("Você já tem pedidos aguardando o restaurante. Espere a confirmação antes de pedir de novo.", HttpStatus.TOO_MANY_REQUESTS),
 
     // 500 ------------------------------------------------------------------
     STORAGE_FAILED("Falha ao comunicar com o armazenamento de arquivos. Tente novamente mais tarde.", HttpStatus.INTERNAL_SERVER_ERROR);

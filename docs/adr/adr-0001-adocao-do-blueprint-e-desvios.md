@@ -1,7 +1,7 @@
 # ADR-0001 — Adoção do blueprint do Conecta e desvios deste projeto
 
 - **Status:** Aceito
-- **Data:** 2026-10-17
+- **Data:** 2026-10-17 (desvio 1 revisado em 2026-12-10)
 
 ## Contexto
 
@@ -16,7 +16,7 @@ Seguir o blueprint, com os desvios abaixo:
 
 | # | Desvio | Por quê |
 |---|---|---|
-| 1 | **IAM enxuto**: sem Pessoa/CPF, cadastro público, verificação de e-mail, recuperação de senha nem troca de perfil. Usuário tem **um** perfil fixo (`Super Administrador` ou `Gestor Restaurante`) e, se gestor, um restaurante. Tabelas `perfis`/`permissao`/`perfil_permissoes` mantêm o formato do blueprint. | Só existem dois papéis e quem cria contas é o super admin. |
+| 1 | **IAM enxuto**: sem Pessoa/CPF, cadastro público, verificação de e-mail, recuperação de senha nem troca de perfil. Usuário tem **um** de **4 perfis fixos** (`Super Administrador`, `Gestor Restaurante`, `Funcionário Restaurante` e `Entregador`) e, se não for super admin, um restaurante. Tabelas `perfis`/`permissao`/`perfil_permissoes` mantêm o formato do blueprint. | O super admin cria o restaurante e o gestor; o gestor cadastra a própria equipe (funcionários e entregadores do delivery), sem cadastro público. |
 | 2 | **Primeiro super admin por `SuperAdministradorDataLoader`** (variáveis `SUPER_ADMIN_EMAIL`/`SUPER_ADMIN_SENHA`), não por SQL manual. | Sem cadastro público não há conta para promover. Nunca por migration (a senha não pode ir para o versionamento). |
 | 3 | **Storage pela API REST do Supabase** (service-role key), não pelo protocolo S3. | Só a REST emite **URL de upload assinada**: o navegador envia direto ao bucket sem receber credencial de escrita; a mesma chave serve para baixar o original e gravar o HLS. |
 | 4 | **Java 21** (blueprint: 17). | JDK 21 já instalado; LTS. |

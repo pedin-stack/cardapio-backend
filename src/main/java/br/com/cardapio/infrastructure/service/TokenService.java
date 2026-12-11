@@ -19,8 +19,11 @@ public class TokenService {
 
     private static final String ISSUER = "cardapio-api";
     private static final String AUDIENCIA_CLIENTE = "cliente";
+    private static final String AUDIENCIA_PEDIDO = "pedido";
     /** O cliente fica identificado naquele navegador por um ano (não há senha para pedir de novo). */
     private static final long VALIDADE_CLIENTE_DIAS = 365;
+    /** O token do pedido é a única prova de quem o fez (não há conta): vale por 30 dias para acompanhar a entrega. */
+    private static final long VALIDADE_PEDIDO_DIAS = 30;
 
     @Value("${api.security.token.secret}")
     private String secretKey;
@@ -83,6 +86,35 @@ public class TokenService {
         }
         try {
             return UUID.fromString(JWT.require(algorithm).withIssuer(ISSUER).withAudience(AUDIENCIA_CLIENTE).build()
+                    .verify(token).getSubject());
+        } catch (final JWTVerificationException | IllegalArgumentException exception) {
+            return null;
+        }
+    }
+
+    /**
+     * Token de acompanhamento de um pedido (subject = id do pedido), com audiência própria: não vale como sessão
+     * nem como token de cliente.
+     */
+    public String generateTokenPedido(final UUID pedidoId) {
+        return JWT.create()
+                .withSubject(pedidoId.toString())
+                .withIssuer(ISSUER)
+                .withAudience(AUDIENCIA_PEDIDO)
+                .withIssuedAt(Instant.now())
+                .withExpiresAt(Instant.now().plus(VALIDADE_PEDIDO_DIAS, ChronoUnit.DAYS))
+                .sign(algorithm);
+    }
+
+    /**
+     * @return o id do pedido se o token for válido e de pedido, ou {@code null} caso contrário.
+     */
+    public UUID validateTokenPedido(final String token) {
+        if (token == null || token.isBlank()) {
+            return null;
+        }
+        try {
+            return UUID.fromString(JWT.require(algorithm).withIssuer(ISSUER).withAudience(AUDIENCIA_PEDIDO).build()
                     .verify(token).getSubject());
         } catch (final JWTVerificationException | IllegalArgumentException exception) {
             return null;

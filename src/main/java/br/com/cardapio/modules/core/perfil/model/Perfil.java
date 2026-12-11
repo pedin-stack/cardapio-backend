@@ -23,7 +23,8 @@ import java.util.Set;
 
 /**
  * Pacote nomeado de permissões. Os perfis são fixos (criados por migration com UUID fixo):
- * {@value #SUPER_ADMINISTRADOR} e {@value #GESTOR_RESTAURANTE}.
+ * {@value #SUPER_ADMINISTRADOR}, {@value #GESTOR_RESTAURANTE},
+ * {@value #FUNCIONARIO_RESTAURANTE} e {@value #ENTREGADOR}.
  */
 @Entity
 @Table(name = "perfis")
@@ -36,6 +37,8 @@ public class Perfil extends PersistenceEntity {
 
     public static final String SUPER_ADMINISTRADOR = "Super Administrador";
     public static final String GESTOR_RESTAURANTE = "Gestor Restaurante";
+    public static final String FUNCIONARIO_RESTAURANTE = "Funcionário Restaurante";
+    public static final String ENTREGADOR = "Entregador";
 
     @Column(name = "nome", nullable = false, unique = true, length = 100)
     private String nome;

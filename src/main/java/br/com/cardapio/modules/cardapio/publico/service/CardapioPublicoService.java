@@ -107,7 +107,9 @@ public class CardapioPublicoService implements ICardapioPublicoService {
                         videoPronto ? armazenamentoVideoService.findUrlPublica(restaurante.getVideoHlsPath()) : null,
                         videoPronto ? armazenamentoVideoService.findUrlPublica(restaurante.getVideoPosterPath()) : null,
                         restaurante.getWhatsapp(),
-                        restaurante.getInstagram()),
+                        restaurante.getInstagram(),
+                        restaurante.isDeliveryAtivo(),
+                        restaurante.getTaxaEntrega()),
                 categorias.stream()
                         .filter(categoria -> categoriasComItens.contains(categoria.getId()))
                         .map(CategoriaService::mapToCategoriaResponseDTO)

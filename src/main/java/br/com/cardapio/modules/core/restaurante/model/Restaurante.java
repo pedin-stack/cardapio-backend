@@ -14,6 +14,7 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 import org.hibernate.annotations.CreationTimestamp;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 /**
@@ -80,6 +81,16 @@ public class Restaurante extends PersistenceEntity {
 
     @Column(name = "ativo", nullable = false)
     private boolean ativo = true;
+
+    /** Aceita pedidos de delivery pelo cardápio público. */
+    @Column(name = "delivery_ativo", nullable = false)
+    private boolean deliveryAtivo = false;
+
+    @Column(name = "taxa_entrega", nullable = false, precision = 10, scale = 2)
+    private BigDecimal taxaEntrega = BigDecimal.ZERO;
+
+    // DECISÃO: a coluna ultimo_numero_pedido não é mapeada aqui — sem @DynamicUpdate, salvar a aparência regravaria o valor antigo
+    // e duplicaria número de pedido; só o UPDATE atômico do IPedidoRepository a altera (alternativa descartada: mapear com @DynamicUpdate).
 
     @CreationTimestamp
     @Column(name = "criado_em", nullable = false, updatable = false)
