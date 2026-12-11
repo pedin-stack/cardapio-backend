@@ -33,5 +33,13 @@ public enum Permissao {
     CARDAPIO_ITEM_APAGAR,
 
     // --- CARDAPIO: métricas --------------------------------------------------------------------
-    CARDAPIO_METRICA_VISUALIZAR_PROPRIAS
+    CARDAPIO_METRICA_VISUALIZAR_PROPRIAS,
+
+    // --- CARDAPIO: pedidos do delivery (gestor e funcionário) -------------------------------------
+    CARDAPIO_PEDIDO_VISUALIZAR_PROPRIOS,
+    CARDAPIO_PEDIDO_ATUALIZAR,
+
+    // --- CARDAPIO: entregas atribuídas ao entregador -----------------------------------------------
+    CARDAPIO_ENTREGA_VISUALIZAR_PROPRIAS,
+    CARDAPIO_ENTREGA_ATUALIZAR
 }

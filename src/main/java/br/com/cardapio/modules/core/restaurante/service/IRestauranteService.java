@@ -4,6 +4,7 @@ import br.com.cardapio.config.security.dto.UsuarioUserDetailsDTO;
 import br.com.cardapio.infrastructure.exception.BusinessException;
 import br.com.cardapio.modules.core.restaurante.dto.request.RestauranteAparenciaRequestDTO;
 import br.com.cardapio.modules.core.restaurante.dto.request.RestauranteAtualizarRequestDTO;
+import br.com.cardapio.modules.core.restaurante.dto.request.RestauranteDeliveryRequestDTO;
 import br.com.cardapio.modules.core.restaurante.dto.request.RestauranteRequestDTO;
 import br.com.cardapio.modules.core.restaurante.dto.request.RestauranteStatusRequestDTO;
 import br.com.cardapio.modules.core.restaurante.dto.response.RestauranteResponseDTO;
@@ -73,6 +74,13 @@ public interface IRestauranteService {
      * @throws BusinessException {@code NOT_FOUND} ou caminho de arquivo fora da pasta do restaurante (400)
      */
     RestauranteResponseDTO updateAparenciaRestauranteLogado(UsuarioUserDetailsDTO usuarioLogado, RestauranteAparenciaRequestDTO dto);
+
+    /**
+     * Gestor: liga ou desliga o delivery e define a taxa de entrega do próprio restaurante (o id vem da sessão).
+     *
+     * @throws BusinessException {@code NOT_FOUND}
+     */
+    RestauranteResponseDTO updateDeliveryRestauranteLogado(UsuarioUserDetailsDTO usuarioLogado, RestauranteDeliveryRequestDTO dto);
 
     /**
      * Exclui o restaurante, seu gestor e todo o cardápio/métricas (FKs com ON DELETE CASCADE).

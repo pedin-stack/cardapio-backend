@@ -15,6 +15,7 @@ import br.com.cardapio.modules.core.perfil.model.Perfil;
 import br.com.cardapio.modules.core.perfil.repository.IPerfilRepository;
 import br.com.cardapio.modules.core.restaurante.dto.request.RestauranteAparenciaRequestDTO;
 import br.com.cardapio.modules.core.restaurante.dto.request.RestauranteAtualizarRequestDTO;
+import br.com.cardapio.modules.core.restaurante.dto.request.RestauranteDeliveryRequestDTO;
 import br.com.cardapio.modules.core.restaurante.dto.request.RestauranteRequestDTO;
 import br.com.cardapio.modules.core.restaurante.dto.request.RestauranteStatusRequestDTO;
 import br.com.cardapio.modules.core.restaurante.dto.response.RestauranteResponseDTO;
@@ -175,6 +176,17 @@ public class RestauranteService implements IRestauranteService {
 
     @Override
     @Transactional
+    public RestauranteResponseDTO updateDeliveryRestauranteLogado(final UsuarioUserDetailsDTO usuarioLogado,
+                                                                  final RestauranteDeliveryRequestDTO dto) {
+        // O restaurante vem da sessão, nunca do corpo: o gestor só muda o próprio.
+        final Restaurante restaurante = findRestauranteByIdOrThrow(RestauranteLogadoUtil.findRestauranteIdOrThrow(usuarioLogado));
+        restaurante.setDeliveryAtivo(Boolean.TRUE.equals(dto.deliveryAtivo()));
+        restaurante.setTaxaEntrega(dto.taxaEntrega());
+        return mapToRestauranteResponseDTO(restaurante, null);
+    }
+
+    @Override
+    @Transactional
     @CacheEvict(value = RedisCacheConfig.CACHE_USER_DETAILS, allEntries = true)
     public void deleteRestauranteById(final UUID id) {
         restauranteRepository.delete(findRestauranteByIdOrThrow(id));
@@ -189,7 +201,7 @@ public class RestauranteService implements IRestauranteService {
     }
 
     private Usuario findGestor(final UUID restauranteId) {
-        return usuarioRepository.findByRestauranteId(restauranteId).stream().findFirst().orElse(null);
+        return usuarioRepository.findFirstByRestauranteIdAndPerfilNome(restauranteId, Perfil.GESTOR_RESTAURANTE).orElse(null);
     }
 
     private void validateSlugOrThrow(final String slug, final UUID idAtual) {
@@ -274,6 +286,8 @@ public class RestauranteService implements IRestauranteService {
                         armazenamentoVideoService.findUrlPublica(restaurante.getVideoPosterPath())),
                 restaurante.getWhatsapp(),
                 restaurante.getInstagram(),
+                restaurante.isDeliveryAtivo(),
+                restaurante.getTaxaEntrega(),
                 restaurante.isAtivo(),
                 restaurante.getCriadoEm(),
                 gestor != null ? gestor.getNome() : null,

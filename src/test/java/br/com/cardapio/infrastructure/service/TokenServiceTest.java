@@ -35,4 +35,23 @@ class TokenServiceTest {
         assertThat(service.validateTokenCliente(null)).isNull();
         assertThat(service.validateTokenCliente("nao-e-jwt")).isNull();
     }
+
+    @Test
+    @DisplayName("Token do pedido devolve o id do pedido")
+    void validateTokenPedido_TokenDePedido_DevolveId() {
+        final UUID pedidoId = UUID.randomUUID();
+
+        assertThat(service.validateTokenPedido(service.generateTokenPedido(pedidoId))).isEqualTo(pedidoId);
+    }
+
+    @Test
+    @DisplayName("Token de pedido e token de cliente não valem um no lugar do outro")
+    void validateTokenPedido_TokenDeCliente_DevolveNulo() {
+        final UUID id = UUID.randomUUID();
+
+        assertThat(service.validateTokenCliente(service.generateTokenPedido(id))).isNull();
+        assertThat(service.validateTokenPedido(service.generateTokenCliente(id))).isNull();
+        assertThat(service.validateTokenPedido(null)).isNull();
+        assertThat(service.validateTokenPedido("nao-e-jwt")).isNull();
+    }
 }

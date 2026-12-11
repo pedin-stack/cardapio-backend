@@ -65,6 +65,7 @@ Os padrões e a explicação de cada uma estão em [`.env.example`](.env.example
 - **Sessão e acesso:** `API_SECURITY_TOKEN_SECRET`, `API_SECURITY_TOKEN_EXPIRATION_HOURS`, `API_SECURITY_TOKEN_TIMEZONE`,
   `API_SECURITY_COOKIE_SECURE`, `CORS_ALLOWED_ORIGINS`, `FRONT_SEGREDO`, `SWAGGER_HABILITADO`
 - **Super admin:** `SUPER_ADMIN_EMAIL`, `SUPER_ADMIN_SENHA`
+- **Push (avisos do pedido):** `API_PUSH_VAPID_PUBLICA`, `API_PUSH_VAPID_PRIVADA`, `API_PUSH_VAPID_ASSUNTO` (mailto: ou https:; gerar as chaves com `npx web-push generate-vapid-keys`; sem elas o push fica desligado)
 - **Storage:** `SUPABASE_URL`, `SUPABASE_SERVICE_KEY`, `SUPABASE_BUCKET`
 - **Vídeo:** `VIDEO_DURACAO_MAXIMA_SEGUNDOS`, `VIDEO_THREADS`, `VIDEO_URL_BASE`, `VIDEO_DIRETORIO`, `VIDEO_FFMPEG`, `VIDEO_FFPROBE`
 - **Produção:** `PROXY_NETWORK`, `REDIS_PASSWORD`, `REDIS_HOST_PORT`, `API_HOST_PORT`, `API_CPUS`, `API_MEM_LIMIT`, `DB_CPUS`,
